@@ -1,6 +1,6 @@
 import type { Message, PartialMessage, Snowflake } from "discord.js";
 import { Client, IntentsBitField, MessageType, Options, Partials } from "discord.js";
-import { inspect, promisify } from "util";
+import { inspect } from "util";
 import type { CommunicationMessage } from "./utils/cluster/communication";
 import config from "./config";
 import { inviteUrl } from "./constants/links";
@@ -45,7 +45,6 @@ const client = new Client({
 });
 
 let disabledGuilds = new Set<Snowflake>();
-const sleep = promisify(setTimeout);
 
 client.once("ready", trueClient => void (async () => {
   await sleep(5000);
@@ -187,5 +186,11 @@ void Promise.all([
   });
 
 process
-  .on("uncaughtException", error => mainLogger.warn(`Uncaught exception: ${inspect(error)}`))
-  .on("unhandledRejection", error => mainLogger.warn(`Unhandled rejection: ${inspect(error)}`));
+  .on("uncaughtException", error => void mainLogger.warn(`Uncaught exception: ${inspect(error)}`))
+  .on("unhandledRejection", error => void mainLogger.warn(`Unhandled rejection: ${inspect(error)}`));
+
+async function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => {
+    setTimeout(resolve, ms);
+  });
+}

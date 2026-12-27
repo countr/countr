@@ -22,11 +22,11 @@ type FlowEditorSpecificSelectMenuComponent<SelectMenuInteraction extends AnySele
 } & SelectMenuComponent;
 
 export type FlowEditorSelectMenuComponent =
-| FlowEditorSpecificSelectMenuComponent<ChannelSelectMenuInteraction<"cached">, APIChannelSelectComponent>
-| FlowEditorSpecificSelectMenuComponent<MentionableSelectMenuInteraction<"cached">, APIMentionableSelectComponent>
-| FlowEditorSpecificSelectMenuComponent<RoleSelectMenuInteraction<"cached">, APIRoleSelectComponent>
-| FlowEditorSpecificSelectMenuComponent<StringSelectMenuInteraction<"cached">, APIStringSelectComponent>
-| FlowEditorSpecificSelectMenuComponent<UserSelectMenuInteraction<"cached">, APIUserSelectComponent>;
+  | FlowEditorSpecificSelectMenuComponent<ChannelSelectMenuInteraction<"cached">, APIChannelSelectComponent> |
+  FlowEditorSpecificSelectMenuComponent<MentionableSelectMenuInteraction<"cached">, APIMentionableSelectComponent> |
+  FlowEditorSpecificSelectMenuComponent<RoleSelectMenuInteraction<"cached">, APIRoleSelectComponent> |
+  FlowEditorSpecificSelectMenuComponent<StringSelectMenuInteraction<"cached">, APIStringSelectComponent> |
+  FlowEditorSpecificSelectMenuComponent<UserSelectMenuInteraction<"cached">, APIUserSelectComponent>;
 
 export function getTriggerOrActionComponents(triggerOrAction: "action" | "trigger", flow: FlowSchema, userId: Snowflake): Array<[FlowEditorComponent, ...FlowEditorComponent[]]> {
   const aTriggerOrAnAction = triggerOrAction === "trigger" ? "a trigger" : "an action";
@@ -79,6 +79,7 @@ export function getTriggerOrActionComponents(triggerOrAction: "action" | "trigge
                     minValues: 1,
                     maxValues: 1,
                     options: (Object.entries(allOptions) as Array<[string, Action & Trigger]>)
+                      // eslint-disable-next-line @typescript-eslint/no-useless-default-assignment -- this mixes action and trigger in a weird way
                       .filter(([type, { limitPerFlow, supports = null }]) => {
                         if (supports && !supports.includes("flows")) return false;
                         if ((limitPerFlow ?? Infinity) <= (flowOptions as Array<{ type: string }>).filter(option => option.type === type).length) return false;
@@ -118,6 +119,7 @@ export function getTriggerOrActionComponents(triggerOrAction: "action" | "trigge
               let interaction: AnySelectMenuInteraction<"cached"> | ButtonInteraction<"cached"> = selected;
               if (option.properties) {
                 for (const property of option.properties) {
+                  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
                   const [value, newInteraction] = await promptProperty(interaction, userId, property) as [unknown, ButtonInteraction<"cached">];
                   if (value === null) return void newInteraction.update(designNewMessage());
 

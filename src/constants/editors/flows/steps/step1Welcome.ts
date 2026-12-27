@@ -17,4 +17,4 @@ const step: Step = {
   getStatus: () => "complete",
 };
 
-export default { ...step } as Step;
+export default { ...step };

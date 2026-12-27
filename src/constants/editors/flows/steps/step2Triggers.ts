@@ -17,4 +17,4 @@ const step: Step = {
   getStatus: flow => flow.triggers.length ? "complete" : "incomplete",
 };
 
-export default { ...step } as Step;
+export default { ...step };

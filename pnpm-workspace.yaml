@@ -1,4 +1,5 @@
 onlyBuiltDependencies:
+  - '@parcel/watcher'
   - '@sapphire/type'
   - bufferutil
   - unrs-resolver

@@ -149,7 +149,7 @@ wss.on("connection", ws => {
 
       const interval = clusterRequestStatsIntervals.get(clusterId);
       if (interval) {
-        clearInterval(interval as never);
+        clearInterval(interval);
         clusterRequestStatsIntervals.delete(clusterId);
       }
     });

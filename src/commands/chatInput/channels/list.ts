@@ -118,9 +118,10 @@ const command: ChatInputCommand = {
             },
             {
               name: "Liveboard",
+              // eslint-disable-next-line no-nested-ternary
               value: countingChannel.liveboard?.channelId ?
                 `[**Go to liveboard**](https://discord.com/channels/${[interaction.guildId, countingChannel.liveboard.channelId, countingChannel.liveboard.messageId].join("/")})` :
-                String(config.isPremium ? "None." : `Premium only. **[Get Premium](${premiumHelpUrl})**.`),
+                config.isPremium ? "None." : `Premium only. **[Get Premium](${premiumHelpUrl})**.`,
               inline: true,
             },
             ...errors.length ?

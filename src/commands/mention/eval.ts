@@ -1,12 +1,12 @@
 /* eslint-disable no-inline-comments -- bug with @sapphire/type comments out inline code */
-import type{ MessageEditOptions, MessageReplyOptions } from "discord.js";
+import type { MessageEditOptions, MessageReplyOptions } from "discord.js";
 // import SapphireType from "@sapphire/type";
 import { randomBytes } from "crypto";
 import dedent from "dedent";
 import { blockQuote, ButtonStyle, codeBlock, ComponentType, inlineCode } from "discord.js";
 import { inspect } from "util";
 import { isPromise } from "util/types";
-import type{ MentionCommand } from ".";
+import type { MentionCommand } from ".";
 import config from "../../config";
 import { DebugCommandLevel } from "../../constants/permissions";
 import { buttonComponents } from "../../handlers/interactions/components";
@@ -14,8 +14,10 @@ import { buttonComponents } from "../../handlers/interactions/components";
 const command: MentionCommand = {
   debugLevel: DebugCommandLevel.Owner,
   testArgs(args) { return args.length > 0; },
-  // eslint-disable-next-line id-length, @typescript-eslint/no-unused-expressions, @stylistic/ts/brace-style -- the dollar sign is the message, we need this for context in the eval function
-  execute($, reply, args) { $;
+  // eslint-disable-next-line id-length -- the dollar sign is the message, we need this for context in the eval function
+  execute($, reply, args) {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- needs to be "used" to not fail when building
+    $;
     try {
       // eslint-disable-next-line no-eval, @typescript-eslint/no-unsafe-assignment
       const evaluated = eval(args.join(" "));
@@ -65,7 +67,7 @@ function generateFinalResponse(result: unknown, ms = -1, success = true, fileUpl
             attachment: Buffer.from(dedent/* // type: ${new SapphireType(result).toString()} */`
               // time: ${ms === -1 ? "n/a" : `${ms}ms`}
               // success: ${success ? "yes" : "no"}\n
-            ` + inspect(result, { depth: Infinity, maxArrayLength: Infinity, maxStringLength: Infinity })),
+              ` + inspect(result, { depth: Infinity, maxArrayLength: Infinity, maxStringLength: Infinity })),
           },
         ],
       } :
