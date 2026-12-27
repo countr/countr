@@ -76,8 +76,8 @@ export class CountingChannelSchema {
   @prop({ type: LiveboardSchema, default: null }) liveboard!: LiveboardSchema | null;
   // extra metadata for individual features
   @prop({ type: Schema.Types.Mixed, default: {} }, PropType.MAP) metadata!:
-  & Map<`positionRole-${Snowflake}`, Snowflake>
-  & Map<`uniqueRole-${Snowflake}`, Snowflake>;
+    & Map<`positionRole-${Snowflake}`, Snowflake> &
+    Map<`uniqueRole-${Snowflake}`, Snowflake>;
   @prop({ type: [String], default: [] }, PropType.ARRAY) modules!: Array<keyof typeof modules>;
   @prop({ type: NotificationSchema, default: {} }, PropType.MAP) notifications!: Map<string, NotificationSchema>;
   @prop({ type: String, default: {} }, PropType.MAP) positionRoles!: Map<`${number}`, Snowflake>;

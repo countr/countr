@@ -29,7 +29,7 @@ export default async function chatInputCommandHandler(interaction: ChatInputComm
         });
       }
       cooldowns.add(key);
-      void setSafeTimeout(() => cooldowns.delete(key), command.serverCooldown * 1000);
+      void setSafeTimeout(() => void cooldowns.delete(key), command.serverCooldown * 1000);
     }
 
     const countingChannel = document.channels.get(interaction.channelId);

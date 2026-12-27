@@ -1,6 +1,5 @@
 import type { ButtonComponentData, InteractionEditReplyOptions, Message, Snowflake } from "discord.js";
 import { ButtonStyle, Collection, ComponentType, MessageType, TextInputStyle, time } from "discord.js";
-import { promisify } from "util";
 import type { ChatInputCommand } from "..";
 import { messageFetchLimit } from "../../../constants/discord";
 import { buttonComponents } from "../../../handlers/interactions/components";
@@ -8,8 +7,6 @@ import { createModalTextInput, getModalTextInput, modals } from "../../../handle
 
 // if promise then it's running, if function then queued
 const queue = new Map<Snowflake, (() => Promise<void>) | Promise<void>>();
-
-const sleep = promisify(setTimeout);
 
 const command: ChatInputCommand = {
   description: "Fetch scores from the counting channel and return an importable JSON of all the scores",
@@ -36,8 +33,8 @@ const command: ChatInputCommand = {
       callback(button) {
         cancelled = true;
         queue.delete(interaction.guildId);
-        if (queueUpdate) clearInterval(queueUpdate as never);
-        if (updateProgress) clearInterval(updateProgress as never);
+        if (queueUpdate) clearInterval(queueUpdate);
+        if (updateProgress) clearInterval(updateProgress);
         // handling the next in queue is done further down so we don't need it here
 
         void button.update({ content: "🕳️ Score fetching cancelled.", components: [] });
@@ -53,7 +50,7 @@ const command: ChatInputCommand = {
 
     async function startSearch(): Promise<void> {
       if (queueUpdate) {
-        clearInterval(queueUpdate as never);
+        clearInterval(queueUpdate);
         queueUpdate = null;
       }
 
@@ -111,7 +108,7 @@ const command: ChatInputCommand = {
           const total = Number(getModalTextInput(modal.components, "total"));
           if (isNaN(total) || !total) return void modal.reply({ content: "❌ Invalid number.", ephemeral: true });
           totalMessages = total;
-          if (updateProgress) clearInterval(updateProgress as never);
+          if (updateProgress) clearInterval(updateProgress);
           updateMessage();
           updateProgress = setInterval(updateMessage, 5000);
           return void modal.reply({ content: "✅ Total message count set. You can now see an estimation in the original message!", ephemeral: true });
@@ -138,7 +135,7 @@ const command: ChatInputCommand = {
 
 
         if (!cancelled) {
-          clearInterval(updateProgress as never);
+          clearInterval(updateProgress);
 
           // send the scores and finish up
           void interaction.editReply({
@@ -159,3 +156,9 @@ const command: ChatInputCommand = {
 };
 
 export default { ...command } as ChatInputCommand;
+
+async function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => {
+    setTimeout(resolve, ms);
+  });
+}

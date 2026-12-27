@@ -4,16 +4,16 @@ import type { CountingChannelSchema, GuildDocument } from "../../database/models
 import { PermissionLevel } from "../../constants/permissions";
 
 type ApplicationCommandAllowedOptions =
-  | ApplicationCommandAutocompleteNumericOptionData
-  | ApplicationCommandAutocompleteStringOptionData
-  | ApplicationCommandBooleanOptionData
-  | ApplicationCommandChannelOptionData
-  | ApplicationCommandMentionableOptionData
-  | ApplicationCommandNonOptionsData
-  | ApplicationCommandNumericOptionData
-  | ApplicationCommandRoleOptionData
-  | ApplicationCommandStringOptionData
-  | ApplicationCommandUserOptionData
+  | ApplicationCommandAutocompleteNumericOptionData |
+  ApplicationCommandAutocompleteStringOptionData |
+  ApplicationCommandBooleanOptionData |
+  ApplicationCommandChannelOptionData |
+  ApplicationCommandMentionableOptionData |
+  ApplicationCommandNonOptionsData |
+  ApplicationCommandNumericOptionData |
+  ApplicationCommandRoleOptionData |
+  ApplicationCommandStringOptionData |
+  ApplicationCommandUserOptionData
 ;
 
 export type ChatInputCommand = {

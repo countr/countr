@@ -41,7 +41,7 @@ function queue(member: GuildMember, countingData: CountingData, notificationId: 
       if (embeds?.length) {
         void member.send({ embeds: embeds.slice(0, embedsPerMessage) }).catch(() => {
           blockedUsers.add(member.user.id);
-          setTimeout(() => blockedUsers.delete(member.user.id), 300000);
+          setTimeout(() => void blockedUsers.delete(member.user.id), 300000);
         });
 
         if (embeds.length > embedsPerMessage) {

@@ -19,4 +19,4 @@ const step: Step = {
   getStatus: flow => flow.actions.length ? "complete" : "incomplete",
 };
 
-export default { ...step } as Step;
+export default { ...step };

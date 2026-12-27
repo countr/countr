@@ -7,7 +7,7 @@ import timeoutsHandler from "./timeouts";
 export default async function prepareGuild(guild: Guild): Promise<void> {
   const db = await getGuildDocument(guild.id);
 
-  const result = await Promise.all(Array.from(db.channels).map(([channelId, { count: { messageId }, modules, timeoutRole, timeouts }]) => {
+  const result = await Promise.all(Array.from(db.channels).map(async ([channelId, { count: { messageId }, modules, timeoutRole, timeouts }]) => {
     const channel = (guild.channels.cache.get(channelId) ?? null) as CountingChannelAllowedChannelType | null;
     if (!channel) return false;
 

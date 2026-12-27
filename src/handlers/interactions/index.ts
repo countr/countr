@@ -38,7 +38,7 @@ export default function handleInteractions(client: Client<true>): void {
 
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- we should still type check this although it's not necessary
       if (interaction.type === InteractionType.ApplicationCommandAutocomplete) return autocompleteHandler(interaction, document);
-      return void "unreachable code" as never;
+      return void 0;
     });
   });
 

@@ -46,7 +46,7 @@ const command: ChatInputCommand = {
           allowedUsers: [interaction.user.id],
           callback(confirm) {
             for (const position of positions) {
-              countingChannel.positionRoles.delete(String(position) as never);
+              countingChannel.positionRoles.delete(position as never);
               const roleId = roles[Number(position)]?.[1];
               if (roleId) countingChannel.metadata.delete(`positionRole-${roleId}`);
             }
