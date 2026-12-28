@@ -17,19 +17,10 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Set up pnpm
-      uses: pnpm/action-setup@eae0cfeb286e66ffb5155f1a79b90583a127a68b # v2.4.1
+    - name: Set up node and pnpm
+      uses: pnpm/setup@v3
       with:
-        run_install: false
-
-    - name: Set up node
-      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-      with:
-        node-version-file: ".nvmrc"
-        package-manager-cache: false
-
-    - name: Install dependencies
-      run: pnpm install --frozen-lockfile
+        require-lockfile: true
 
     - name: Run ESLint
       run: pnpm lint
