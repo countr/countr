@@ -23,9 +23,9 @@ export default function handleLiveboard(client: Client<true>): void {
                     author: {
                       name: `${guild.name} Leaderboard`,
                       icon_url: // eslint-disable-line camelcase
-                          guild.iconURL({ size: 128 }) ??
-                          guild.members.me?.displayAvatarURL({ size: 128 }) ??
-                          client.user.displayAvatarURL({ size: 128 }),
+                        guild.iconURL({ size: 128 }) ??
+                        guild.members.me?.displayAvatarURL({ size: 128 }) ??
+                        client.user.displayAvatarURL({ size: 128 }),
                     },
                     description: createLeaderboard(Array.from(countingChannel.scores.entries())),
                     color: config.colors.primary,
