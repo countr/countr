@@ -46,7 +46,7 @@
     "eslint": "10.17.0",
     "eslint-config-promise": "github:promise/eslint-config",
     "jest": "30.5.2",
-    "ts-jest": "29.4.15",
+    "ts-jest": "29.4.16",
     "typescript": "6.0.3"
   },
   "jest": {
