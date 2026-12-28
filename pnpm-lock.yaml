@@ -250,8 +250,8 @@ importers:
         specifier: 0.6.1
         version: 0.6.1
       '@tsconfig/node22':
-        specifier: 22.0.5
-        version: 22.0.5
+        specifier: 22.0.8
+        version: 22.0.8
       '@tsconfig/strictest':
         specifier: 2.0.9
         version: 2.0.9
@@ -820,8 +820,8 @@ packages:
   '@total-typescript/ts-reset@0.6.1':
     resolution: {integrity: sha512-cka47fVSo6lfQDIATYqb/vO1nvFfbPw7uWLayIXIhGETj0wcOOlrlkobOMDNQOFr9QOafegUPq13V2+6vtD7yg==}
 
-  '@tsconfig/node22@22.0.5':
-    resolution: {integrity: sha512-hLf2ld+sYN/BtOJjHUWOk568dvjFQkHnLNa6zce25GIH+vxKfvTgm3qpaH6ToF5tu/NN0IH66s+Bb5wElHrLcw==}
+  '@tsconfig/node22@22.0.8':
+    resolution: {integrity: sha512-l0JRIZDVOduDmdmT2785f5vjfJFggs3myL09gg+kH3m8TOM90Xk36kIpMEef6ZFYb4RmkeCEP600HuoGtZvHTA==}
 
   '@tsconfig/strictest@2.0.9':
     resolution: {integrity: sha512-CbwIySRXoGapLZYXqQHF15cg0wQImJa25Ynmubb7816vnHqTdQrmQlSbZxkJrrBusHLbF1kFbNVn8XtxmQ3EpQ==}
@@ -4107,7 +4107,7 @@ snapshots:
 
   '@total-typescript/ts-reset@0.6.1': {}
 
-  '@tsconfig/node22@22.0.5': {}
+  '@tsconfig/node22@22.0.8': {}
 
   '@tsconfig/strictest@2.0.9': {}
 
