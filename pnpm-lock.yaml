@@ -189,8 +189,8 @@ importers:
         specifier: 1.0.5
         version: 1.0.5
       '@sapphire/type':
-        specifier: 2.6.0
-        version: 2.6.0(supports-color@8.1.1)
+        specifier: 3.0.0
+        version: 3.0.0(supports-color@8.1.1)
       '@typegoose/typegoose':
         specifier: 13.1.0
         version: 13.1.0(mongoose@9.1.6)
@@ -795,8 +795,8 @@ packages:
     resolution: {integrity: sha512-xzvBr1Q1c4lCe7i6sRnrofxeO1QTP/LKQ6A6qy0iB4x5yfiSfARMEQEghojzTNALDTcv8En04qYNIco9/K9eZQ==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
 
-  '@sapphire/type@2.6.0':
-    resolution: {integrity: sha512-GyoJJ/4hAQPNO8cVWp67JUbFlK11cgSfgtu5YwoJNuXXxNsJ58Uh3ENmG5dkwibfGBebBRssfOZHwnKS1iiFvQ==}
+  '@sapphire/type@3.0.0':
+    resolution: {integrity: sha512-zxkC+InkvZgto+okaNyK4UgXnCzf5E16iP3EWi9UP1NIFf4cAcyS0fXBs09IinvPYp3Qc+ZAHgxiMDCtvEtpoA==}
     engines: {node: '>=v12', npm: '>=7'}
 
   '@sinclair/typebox@0.34.52':
@@ -4071,7 +4071,7 @@ snapshots:
 
   '@sapphire/snowflake@3.5.5': {}
 
-  '@sapphire/type@2.6.0(supports-color@8.1.1)':
+  '@sapphire/type@3.0.0(supports-color@8.1.1)':
     dependencies:
       '@discordjs/node-pre-gyp': 0.4.5(supports-color@8.1.1)
       nan: 2.30.0
