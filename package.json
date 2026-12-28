@@ -56,20 +56,20 @@
   },
   "devDependencies": {
     "@total-typescript/ts-reset": "0.6.1",
-    "@tsconfig/node22": "22.0.5",
+    "@tsconfig/node26": "26.0.2",
     "@tsconfig/strictest": "2.0.9",
     "@types/dedent": "0.7.2",
     "@types/express": "5.0.6",
     "@types/jest": "30.0.0",
     "@types/morgan": "1.9.10",
-    "@types/node": "22.20.8",
+    "@types/node": "26.6.12",
     "@types/time-limited-regular-expressions": "1.0.2",
     "@types/ws": "8.18.1",
     "eslint": "10.17.0",
     "eslint-config-promise": "github:promise/eslint-config",
     "jest": "30.5.2",
     "ts-jest": "29.4.15",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "jest": {
     "preset": "ts-jest",
