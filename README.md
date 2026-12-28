@@ -26,9 +26,21 @@ Copy the `example.env` to `.env` and fill in the values. Below is a table with a
 | `ADMINS`     | The IDs of the admins separated with a comma               | No          |
 | `IS_PREMIUM` | Whether the bot is premium or not (`true`/`false`)         | No          |
 
-Once you're done filling the values, you can do `npm run docker:up`. You can stop it using `npm run docker:down` and view logs using `npm run docker:logs` or by going to the `logs` directory.
+Once you're done filling the values, you can do `docker compose up -d`. You can stop it using `docker compose down` and view logs using `docker compose logs -f` or by going to the `logs` directory.
 
 ## Contributing and development
+
+### Docker development
+
+Set up `.env` as described above, then start the bot, manager, and MongoDB with Docker Compose Watch:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build --watch
+```
+
+Keep this command running while developing. Changes to TypeScript source or `tsconfig.json` are synced into both application containers, which recompile and restart automatically. This restarts the applications rather than hot-reloading them. Changes to dependencies, pnpm configuration, or the Dockerfile rebuild the images. MongoDB data and logs use the same directories as the standard Compose setup.
+
+This command uses the same Compose project as the standard setup and recreates its application containers for development. Press `Ctrl+C` to stop the watcher and containers. To view logs separately, run `docker compose -f docker-compose.yml -f docker-compose.dev.yml logs -f`. Restart the development containers after changing `.env`.
 
 ### Local development
 
