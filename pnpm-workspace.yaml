@@ -1,6 +1,5 @@
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@sapphire/type'
-  - bufferutil
-  - unrs-resolver
-  - zlib-sync
+allowBuilds:
+  '@parcel/watcher': true
+  '@sapphire/type': true
+  bufferutil: true
+  zlib-sync: true
