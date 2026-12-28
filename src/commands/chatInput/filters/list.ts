@@ -1,3 +1,4 @@
+import { MessageFlags } from "discord.js";
 import type { ChatInputCommand } from "..";
 import regex from "../../../constants/properties/regex";
 
@@ -14,11 +15,14 @@ const command: ChatInputCommand = {
             ),
           )
         ).join("\n")}`,
-        ephemeral,
+        ...ephemeral && { flags: [MessageFlags.Ephemeral] },
       });
     }
 
-    return void interaction.reply({ content: `❌ No regex filters have been configured for counting channel <#${countingChannelId}>.`, ephemeral });
+    return void interaction.reply({
+      content: `❌ No regex filters have been configured for counting channel <#${countingChannelId}>.`,
+      ...ephemeral && { flags: [MessageFlags.Ephemeral] },
+    });
   },
 };
 

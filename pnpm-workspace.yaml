@@ -3,3 +3,6 @@ allowBuilds:
   '@sapphire/type': true
   bufferutil: true
   zlib-sync: true
+permissions:
+  dotenv:
+    skills: false

@@ -1,3 +1,4 @@
+import { MessageFlags } from "discord.js";
 import type { ChatInputCommand } from "../..";
 
 const command: ChatInputCommand = {
@@ -7,7 +8,7 @@ const command: ChatInputCommand = {
     const flows = Object.fromEntries(countingChannel.flows.entries());
 
     // uploading might take a while so defer first
-    await interaction.deferReply({ ephemeral });
+    await interaction.deferReply({ ...ephemeral && { flags: [MessageFlags.Ephemeral] } });
 
     return void interaction.editReply({
       content: `✅ Successfully exported flows of <#${countingChannelId}>.`,

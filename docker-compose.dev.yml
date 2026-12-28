@@ -1,0 +1,36 @@
+x-dev-service: &dev-service
+  build:
+    context: .
+    target: ts-builder
+  volumes:
+    - ./.env:/app/.env:ro
+  develop:
+    watch:
+      - action: sync+restart
+        path: ./src
+        target: /app/src
+        initial_sync: true
+      - action: sync+restart
+        path: ./tsconfig.json
+        target: /app/tsconfig.json
+        initial_sync: true
+      - action: rebuild
+        path: ./package.json
+      - action: rebuild
+        path: ./pnpm-lock.yaml
+      - action: rebuild
+        path: ./pnpm-workspace.yaml
+      - action: rebuild
+        path: ./.npmrc
+      - action: rebuild
+        path: ./Dockerfile
+
+services:
+  bot:
+    <<: *dev-service
+    image: countr-dev-bot:local
+    command: ["sh", "-c", "rm -rf /app/build && pnpm run build && exec node ."]
+  manager:
+    <<: *dev-service
+    image: countr-dev-manager:local
+    command: ["sh", "-c", "rm -rf /app/build && pnpm run build && exec node build/utils/cluster/manager"]

@@ -1,7 +1,7 @@
 {
   "extends": [
     "github>promise/renovate-config",
-    "github>promise/renovate-config:force-node-version(22)",
+    "github>promise/renovate-config:force-node-version(26)",
     "github>promise/renovate-config:force-mongo-version(4)"
   ]
 }

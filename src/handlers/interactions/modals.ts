@@ -37,8 +37,13 @@ if (process.env["NODE_ENV"] !== "test") {
 }
 
 export function getModalTextInput(actionRows: ModalSubmitInteraction["components"], customId: string): null | string {
-  const actionRow = actionRows.find(row => row.components.some(component => component.customId === customId));
-  if (!actionRow) return null;
+  const actionRow = actionRows.find(row => {
+    if (row.type === ComponentType.ActionRow) return row.components.some(component => component.customId === customId);
+    return false;
+  });
+
+  // extra check for typescript type narrowing
+  if (!(actionRow?.type === ComponentType.ActionRow)) return null;
 
   const textInput = actionRow.components.find(component => component.customId === customId);
   if (!textInput) return null;

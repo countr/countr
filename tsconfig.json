@@ -1,8 +1,10 @@
 {
-  "include": [ "./src" ],
-  "extends": ["@tsconfig/node22", "@tsconfig/strictest"],
+  "extends": ["@tsconfig/node26", "@tsconfig/strictest"],
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "./build",
     "experimentalDecorators": true
-  }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
 }

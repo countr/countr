@@ -1,4 +1,4 @@
-import { ApplicationCommandOptionType } from "discord.js";
+import { ApplicationCommandOptionType, MessageFlags } from "discord.js";
 import type { ChatInputCommand } from "..";
 
 const command: ChatInputCommand = {
@@ -18,7 +18,10 @@ const command: ChatInputCommand = {
     countingChannel.increment = number;
     document.safeSave();
 
-    return void interaction.reply({ content: `✅ The increment of <#${countingChannelId}> is now set to ${number}.`, ephemeral });
+    return void interaction.reply({
+      content: `✅ The increment of <#${countingChannelId}> is now set to ${number}.`,
+      ...ephemeral && { flags: [MessageFlags.Ephemeral] },
+    });
   },
 };
 

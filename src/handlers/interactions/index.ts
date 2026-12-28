@@ -1,5 +1,5 @@
 import type { ApplicationCommandData, ApplicationCommandSubCommandData, ApplicationCommandSubGroupData, Client } from "discord.js";
-import { ApplicationCommandOptionType, ApplicationCommandType, InteractionType } from "discord.js";
+import { ApplicationCommandOptionType, ApplicationCommandType, Events, InteractionType, MessageFlags } from "discord.js";
 import { readdir } from "fs/promises";
 import { join } from "path";
 import { inspect } from "util";
@@ -18,7 +18,7 @@ import contextMenuCommandHandler from "./contextMenuCommands";
 import modalHandler from "./modals";
 
 export default function handleInteractions(client: Client<true>): void {
-  client.on("interactionCreate", interaction => {
+  client.on(Events.InteractionCreate, interaction => {
     if (!interaction.inGuild()) return void commandsLogger.debug(`Interaction ${interaction.id} is not in a guild`);
     if (!interaction.inCachedGuild()) return void commandsLogger.debug(`Interaction ${interaction.id} is not in a cached guild (guild ID ${interaction.guildId})`);
 
@@ -39,7 +39,11 @@ export default function handleInteractions(client: Client<true>): void {
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- we should still type check this although it's not necessary
       if (interaction.type === InteractionType.ApplicationCommandAutocomplete) return autocompleteHandler(interaction, document);
       return void 0;
-    });
+    })
+      .catch((err: unknown) => {
+        commandsLogger.debug(`Failed to fetch guild document for interaction ${interaction.id}, guild ${interaction.guildId}: ${inspect(err)}`);
+        if (interaction.isRepliable() && !interaction.replied && !interaction.deferred) void interaction.reply({ content: "❌ An error occurred while processing this interaction.", flags: [MessageFlags.Ephemeral] });
+      });
   });
 
   commandsLogger.debug("Interaction command listener registered.");

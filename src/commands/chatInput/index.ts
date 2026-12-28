@@ -1,10 +1,11 @@
-import type { ApplicationCommandAutocompleteNumericOptionData, ApplicationCommandAutocompleteStringOptionData, ApplicationCommandBooleanOptionData, ApplicationCommandChannelOptionData, ApplicationCommandMentionableOptionData, ApplicationCommandNonOptionsData, ApplicationCommandNumericOptionData, ApplicationCommandRoleOptionData, ApplicationCommandStringOptionData, ApplicationCommandUserOptionData, Awaitable, ChatInputCommandInteraction, Snowflake } from "discord.js";
+import type { ApplicationCommandAttachmentOption, ApplicationCommandAutocompleteNumericOptionData, ApplicationCommandAutocompleteStringOptionData, ApplicationCommandBooleanOptionData, ApplicationCommandChannelOptionData, ApplicationCommandMentionableOptionData, ApplicationCommandNonOptionsData, ApplicationCommandNumericOptionData, ApplicationCommandRoleOptionData, ApplicationCommandStringOptionData, ApplicationCommandUserOptionData, Awaitable, ChatInputCommandInteraction, Snowflake } from "discord.js";
 import type { Autocomplete } from "../../constants/autocompletes";
 import type { CountingChannelSchema, GuildDocument } from "../../database/models/Guild";
 import { PermissionLevel } from "../../constants/permissions";
 
 type ApplicationCommandAllowedOptions =
-  | ApplicationCommandAutocompleteNumericOptionData |
+  ApplicationCommandAttachmentOption |
+  ApplicationCommandAutocompleteNumericOptionData |
   ApplicationCommandAutocompleteStringOptionData |
   ApplicationCommandBooleanOptionData |
   ApplicationCommandChannelOptionData |
@@ -13,8 +14,7 @@ type ApplicationCommandAllowedOptions =
   ApplicationCommandNumericOptionData |
   ApplicationCommandRoleOptionData |
   ApplicationCommandStringOptionData |
-  ApplicationCommandUserOptionData
-;
+  ApplicationCommandUserOptionData;
 
 export type ChatInputCommand = {
   autocompletes?: Record<string, Autocomplete>;
