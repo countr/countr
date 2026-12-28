@@ -37,7 +37,6 @@
     "@total-typescript/ts-reset": "0.6.1",
     "@tsconfig/node26": "26.0.2",
     "@tsconfig/strictest": "2.0.9",
-    "@types/dedent": "0.7.2",
     "@types/express": "5.0.6",
     "@types/jest": "30.0.0",
     "@types/morgan": "1.9.10",
