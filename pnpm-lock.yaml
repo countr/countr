@@ -256,8 +256,8 @@ importers:
         specifier: 2.0.9
         version: 2.0.9
       '@types/dedent':
-        specifier: 0.7.2
-        version: 0.7.2
+        specifier: 1.7.2
+        version: 1.7.2
       '@types/express':
         specifier: 5.0.6
         version: 5.0.6
@@ -850,8 +850,9 @@ packages:
   '@types/connect@3.4.38':
     resolution: {integrity: sha512-K6uROf1LD88uDQqJCktA4yzL1YYAK6NgfsI0v/mTgyPKWsX1CnJ0XPSDhViejru1GcRkLWb8RlzFYJRqGUbaug==}
 
-  '@types/dedent@0.7.2':
-    resolution: {integrity: sha512-kRiitIeUg1mPV9yH4VUJ/1uk2XjyANfeL8/7rH1tsjvHeO9PJLBHJIYsFWmAvmGj5u8rj+1TZx7PZzW2qLw3Lw==}
+  '@types/dedent@1.7.2':
+    resolution: {integrity: sha512-iSPTrLlAygLy7ivCyumME9eHkXb/yFZh4BN8nnOQrhixed8aUGgwNESEwe+zTg9wwBS1AMoOrk17YSy5kIN0hw==}
+    deprecated: This is a stub types definition. dedent provides its own type definitions, so you do not need this installed.
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
@@ -4150,7 +4151,11 @@ snapshots:
     dependencies:
       '@types/node': 22.20.8
 
-  '@types/dedent@0.7.2': {}
+  '@types/dedent@1.7.2':
+    dependencies:
+      dedent: 1.7.2
+    transitivePeerDependencies:
+      - babel-plugin-macros
 
   '@types/estree@1.0.11': {}
 
