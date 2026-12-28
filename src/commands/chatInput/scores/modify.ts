@@ -1,4 +1,4 @@
-import { ApplicationCommandOptionType } from "discord.js";
+import { ApplicationCommandOptionType, MessageFlags } from "discord.js";
 import type { ChatInputCommand } from "..";
 import handlePositionRoles from "../../../handlers/counting/positionRoles";
 
@@ -55,7 +55,10 @@ const command: ChatInputCommand = {
 
     void handlePositionRoles({ countingChannel, document, member: interaction.member });
 
-    return void interaction.reply({ content: `✅ ${user.toString()}'s score in <#${countingChannelId}> is now ${Math.max(0, newScore)}.`, ephemeral });
+    return void interaction.reply({
+      content: `✅ ${user.toString()}'s score in <#${countingChannelId}> is now ${Math.max(0, newScore)}.`,
+      ...ephemeral && { flags: [MessageFlags.Ephemeral] },
+    });
   },
 };
 

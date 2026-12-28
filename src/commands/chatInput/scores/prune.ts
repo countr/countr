@@ -1,4 +1,4 @@
-import type { Snowflake } from "discord.js";
+import { MessageFlags, type Snowflake } from "discord.js";
 import type { ChatInputCommand } from "..";
 import handlePositionRoles from "../../../handlers/counting/positionRoles";
 
@@ -7,7 +7,7 @@ const command: ChatInputCommand = {
   serverCooldown: 3600,
   requireSelectedCountingChannel: true,
   async execute(interaction, ephemeral, document, [countingChannelId, countingChannel]) {
-    await interaction.deferReply({ ephemeral });
+    await interaction.deferReply({ ...ephemeral && { flags: [MessageFlags.Ephemeral] } });
     const members = await interaction.guild.members.fetch({ time: 2 ** 31 - 1 });
 
     let amount = 0;

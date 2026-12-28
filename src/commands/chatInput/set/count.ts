@@ -1,4 +1,4 @@
-import { ApplicationCommandOptionType } from "discord.js";
+import { ApplicationCommandOptionType, MessageFlags } from "discord.js";
 import type { ChatInputCommand } from "..";
 import numberSystems from "../../../constants/numberSystems";
 
@@ -19,7 +19,10 @@ const command: ChatInputCommand = {
     countingChannel.count = { number };
     document.safeSave();
 
-    return void interaction.reply({ content: `✅ The count of <#${countingChannelId}> is now set to ${number}. ${countingChannel.type === "decimal" ? "" : `(${countingChannel.type}: \`${numberSystems[countingChannel.type].format(number)}\`)`}`, ephemeral });
+    return void interaction.reply({
+      content: `✅ The count of <#${countingChannelId}> is now set to ${number}. ${countingChannel.type === "decimal" ? "" : `(${countingChannel.type}: \`${numberSystems[countingChannel.type].format(number)}\`)`}`,
+      ...ephemeral && { flags: [MessageFlags.Ephemeral] },
+    });
   },
 };
 

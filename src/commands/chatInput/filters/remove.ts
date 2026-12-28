@@ -1,4 +1,4 @@
-import { ApplicationCommandOptionType } from "discord.js";
+import { ApplicationCommandOptionType, MessageFlags } from "discord.js";
 import type { ChatInputCommand } from "..";
 import regex from "../../../constants/properties/regex";
 
@@ -28,14 +28,17 @@ const command: ChatInputCommand = {
     if (!countingChannel.filters.includes(input)) {
       return void interaction.reply({
         content: `❌ Filter ${await regex.format(input, interaction.guild)} doesn't exist.`,
-        ephemeral,
+        ...ephemeral && { flags: [MessageFlags.Ephemeral] },
       });
     }
 
     countingChannel.filters.splice(countingChannel.filters.indexOf(input), 1);
     document.safeSave();
 
-    return void interaction.reply({ content: `✅ Removed filter ${await regex.format(input, interaction.guild)}.`, ephemeral });
+    return void interaction.reply({
+      content: `✅ Removed filter ${await regex.format(input, interaction.guild)}.`,
+      ...ephemeral && { flags: [MessageFlags.Ephemeral] },
+    });
   },
 };
 

@@ -75,7 +75,7 @@ function moduleDetails(interaction: StringSelectMenuInteraction, document: Guild
       if (incompatible?.some(module => countingChannel.modules.includes(module))) {
         return void button.reply({
           content: `❌ The module \`${name}\` is incompatible with the following module(s): ${incompatible.map(module => `\`${module}\``).join(", ")}`,
-          ephemeral: true,
+          flags: [MessageFlags.Ephemeral],
         });
       }
 
