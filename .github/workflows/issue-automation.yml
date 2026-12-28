@@ -2,6 +2,10 @@ name: Issue Automation
 on:
   issues:
 
+permissions:
+  issues: write
+  pull-requests: read
+
 jobs:
   greeting:
     name: Greet new users

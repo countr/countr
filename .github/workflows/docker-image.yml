@@ -4,6 +4,10 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   ghcr:
     name: ${{ github.ref == 'refs/heads/main' && 'Build and Push' || 'Test Build' }}
