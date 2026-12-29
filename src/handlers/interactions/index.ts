@@ -9,6 +9,7 @@ import { slashCommandPermissions } from "../../commands/chatInput";
 import config from "../../config";
 import { PermissionLevel, permissionLevels } from "../../constants/permissions";
 import { getGuildDocument } from "../../database";
+import { getCommandOptions } from "../../utils/countingChannel";
 import { legacyImportDefault } from "../../utils/import";
 import commandsLogger from "../../utils/logger/commands";
 import autocompleteHandler from "./autocompletes";
@@ -84,7 +85,7 @@ async function nestCommands(relativePath: string, type: "CHAT_INPUT" | "MENU"): 
             name,
             type: ApplicationCommandType.ChatInput,
             description: command.description,
-            ...command.options && { options: command.options },
+            ...getCommandOptions(command) && { options: getCommandOptions(command)! },
             defaultMemberPermissions: permissionLevels[slashCommandPermissions[name] ?? PermissionLevel.None],
           });
         }
@@ -100,7 +101,7 @@ async function nestCommands(relativePath: string, type: "CHAT_INPUT" | "MENU"): 
                   type: ApplicationCommandOptionType.Subcommand,
                   name: subFileName.split(".")[0]!,
                   description: command.description,
-                  options: command.options ?? [],
+                  options: getCommandOptions(command) ?? [],
                 });
               }
             } else {

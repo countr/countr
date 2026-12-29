@@ -50,6 +50,5 @@ export const slashCommandPermissions: Record<string, PermissionLevel> = {
   leaderboard: PermissionLevel.None,
   modules: PermissionLevel.Admin,
   ping: PermissionLevel.None,
-  select: PermissionLevel.None,
   user: PermissionLevel.None,
 };

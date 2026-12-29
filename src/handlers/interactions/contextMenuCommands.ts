@@ -1,14 +1,13 @@
-import type { ContextMenuCommandInteraction, Snowflake } from "discord.js";
+import type { ContextMenuCommandInteraction } from "discord.js";
 import { ApplicationCommandType, MessageFlags } from "discord.js";
 import { inspect } from "util";
 import type { ContextMenuCommand } from "../../commands/menu";
-import type { CountingChannelSchema, GuildDocument } from "../../database/models/Guild";
+import type { GuildDocument } from "../../database/models/Guild";
 import { docsUrl } from "../../constants/links";
-import selectedCountingChannels from "../../constants/selectedCountingChannel";
+import { resolveCountingChannel } from "../../utils/countingChannel";
 import { legacyImportDefault } from "../../utils/import";
 import commandsLogger from "../../utils/logger/commands";
 
-// eslint-disable-next-line complexity
 export default async function contextMenuCommandHandler(interaction: ContextMenuCommandInteraction<"cached">, document: GuildDocument): Promise<void> {
   try {
     const command = await legacyImportDefault<ContextMenuCommand>(require.resolve(`../../commands/menu/${interaction.commandName}`));
@@ -28,12 +27,11 @@ export default async function contextMenuCommandHandler(interaction: ContextMenu
       });
     }
 
-    const selectedCountingChannelId = countingChannel ? interaction.channelId : selectedCountingChannels.get(interaction.user.id);
-    const selectedCountingChannel: [Snowflake, CountingChannelSchema] | undefined = selectedCountingChannelId && document.channels.has(selectedCountingChannelId) ? [selectedCountingChannelId, document.channels.get(selectedCountingChannelId)!] : document.getDefaultCountingChannel() ?? undefined; // eslint-disable-line no-undefined
+    const selectedCountingChannel = resolveCountingChannel(document, interaction.channelId);
 
     if (command.requireSelectedCountingChannel && !selectedCountingChannel) {
       return void interaction.reply({
-        content: "💥 You need a counting channel selected to run this command. Type `/select` to select a counting channel and then run this command again.",
+        content: "💥 This server has several counting channels. Run this command from inside one of them.",
         flags: [MessageFlags.Ephemeral],
       });
     }

@@ -4,12 +4,12 @@ import { readdir } from "fs/promises";
 import { join } from "path";
 import { inspect } from "util";
 import type { MentionCommand } from "../commands/mention";
-import type { CountingChannelSchema, GuildDocument } from "../database/models/Guild";
+import type { GuildDocument } from "../database/models/Guild";
 import { quickResponses } from "../commands/mention";
 import config from "../config";
 import { docsUrl } from "../constants/links";
 import { DebugCommandLevel } from "../constants/permissions";
-import selectedCountingChannels from "../constants/selectedCountingChannel";
+import { resolveCountingChannel } from "../utils/countingChannel";
 import { legacyImportDefault } from "../utils/import";
 import commandsLogger from "../utils/logger/commands";
 import { fitText } from "../utils/text";
@@ -50,10 +50,9 @@ async function handleCommand(message: Message<true>, document: GuildDocument, ex
 
   if (command.requireSelectedCountingChannel && document.channels.size === 0) return reply(`💥 No counting channel is set up in this server! Create a new one by using \`/channels new\` or link an existing one with \`/channels link\`. New to Countr? Check out the [documentation](<${docsUrl}>) to get started!`, message, existingReply).then(newReply => [message, newReply]);
 
-  const selectedCountingChannelId = inCountingChannel ? message.channelId : selectedCountingChannels.get(message.author.id);
-  const selectedCountingChannel: [Snowflake, CountingChannelSchema] | null = selectedCountingChannelId && document.channels.has(selectedCountingChannelId) ? [selectedCountingChannelId, document.channels.get(selectedCountingChannelId)!] : document.getDefaultCountingChannel();
+  const selectedCountingChannel = resolveCountingChannel(document, message.channelId);
 
-  if (command.requireSelectedCountingChannel && !selectedCountingChannel) return reply("💥 You need a counting channel selected to run this command. Type `/select` to select a counting channel and then run this command again.", message, existingReply).then(newReply => [message, newReply]);
+  if (command.requireSelectedCountingChannel && !selectedCountingChannel) return reply("💥 This server has several counting channels. Run this command from inside one of them.", message, existingReply).then(newReply => [message, newReply]);
 
   if (!command.testArgs(args)) return reply("❓ Invalid arguments provided.", message, existingReply).then(newReply => [message, newReply]);
 
