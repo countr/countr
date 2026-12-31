@@ -193,7 +193,7 @@ importers:
         version: 3.0.0(supports-color@8.1.1)
       '@typegoose/typegoose':
         specifier: 13.6.0
-        version: 13.6.0(mongoose@9.13.6)
+        version: 13.6.0(mongoose@9.13.7)
       ajv:
         specifier: 8.20.0
         version: 8.20.0
@@ -222,8 +222,8 @@ importers:
         specifier: 8.4.6
         version: 8.4.6
       mongoose:
-        specifier: 9.13.6
-        version: 9.13.6
+        specifier: 9.13.7
+        version: 9.13.7
       morgan:
         specifier: 1.12.1
         version: 1.12.1(supports-color@8.1.1)
@@ -2541,8 +2541,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.6:
-    resolution: {integrity: sha512-rvMnIP0Vrt17B+9HebV2SBI0KefT/3jlQpwIe5MDSWdVkpyKvS6eMWt+YA4bGdiYJYGVCR6ja/vDd9Udj0wE9w==}
+  mongoose@9.13.7:
+    resolution: {integrity: sha512-KnXe/X2uRQb+fYOP5dSMmtoA8TJlv+NIgvHwSvx/qdp2jIypntnYDncfN7MCNml+9Qz/Cy4osYCUXhlg0xjpsw==}
     engines: {node: '>=20.19.0'}
 
   morgan@1.12.1:
@@ -4062,11 +4062,11 @@ snapshots:
 
   '@tsconfig/strictest@2.0.9': {}
 
-  '@typegoose/typegoose@13.6.0(mongoose@9.13.6)':
+  '@typegoose/typegoose@13.6.0(mongoose@9.13.7)':
     dependencies:
       lodash: 4.18.1
       loglevel: 1.9.2
-      mongoose: 9.13.6
+      mongoose: 9.13.7
       reflect-metadata: 0.2.2
       semver: 7.8.6
       tslib: 2.9.1
@@ -6133,7 +6133,7 @@ snapshots:
       bson: 7.4.0
       mongodb-connection-string-url: 7.0.3
 
-  mongoose@9.13.6:
+  mongoose@9.13.7:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
