@@ -21,16 +21,19 @@ const autocomplete: Autocomplete = {
       return {
         id,
         name: channel?.name,
+        nameExtended: channel?.name && `#${channel.name}`,
         parent: (countingChannel.isThread ? channel?.parent?.parent : channel?.parent as CategoryChannel | null) ?? null,
         root: (countingChannel.isThread ? channel?.parent as CountingChannelRootChannel | null : null) ?? null,
+        type: countingChannel.type,
       };
-    }), search, { keys: ["id", "name"] });
+    }), search, { keys: ["id", "name", "nameExtended", "type"] });
 
-    return countingChannelsFilteredAndSortedByRelevance.map(({ id, name, parent, root }) => ({
+    return countingChannelsFilteredAndSortedByRelevance.map(({ id, name, parent, root, type }) => ({
       name: fitText([
-        name ? `"${name}" (${id})` : `configured counting channel with ID ${id} (channel was not found)`,
-        root && `thread in "${root.name}"`,
-        parent && `child of category "${parent.name}"`,
+        name ? `#${name} (${id})` : `Channel not found (${id})`,
+        `of ${type.charAt(0).toUpperCase()}${type.slice(1)} type`,
+        root && `thread in #${root.name}`,
+        parent && `within "${parent.name}" category`,
       ].filter(Boolean).join(", "), 100),
       value: id,
     }));

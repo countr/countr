@@ -1,7 +1,11 @@
+import { isAbsolute } from "path";
+import { pathToFileURL } from "url";
+
 export const legacyImport = <T>(path: string): Promise<T> => new Promise((resolve, reject) => {
   try {
     const resolvedPath = require.resolve(path);
-    void import(resolvedPath).then(imported => resolve(imported as T)).catch((err: unknown) => reject(err));
+    const specifier = isAbsolute(resolvedPath) ? pathToFileURL(resolvedPath).href : resolvedPath;
+    void import(specifier).then(imported => resolve(imported as T)).catch((err: unknown) => reject(err));
   } catch (err) {
     reject(err);
   }

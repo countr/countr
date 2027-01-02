@@ -1,8 +1,9 @@
-import type { ApplicationCommandOptionChoiceData, AutocompleteInteraction, Snowflake } from "discord.js";
+import type { ApplicationCommandOptionChoiceData, AutocompleteInteraction } from "discord.js";
 import type { ChatInputCommand } from "../../commands/chatInput";
 import type { Autocomplete } from "../../constants/autocompletes";
-import type { CountingChannelSchema, GuildDocument } from "../../database/models/Guild";
-import selectedCountingChannels from "../../constants/selectedCountingChannel";
+import type { GuildDocument } from "../../database/models/Guild";
+import countingChannels from "../../constants/autocompletes/countingChannels";
+import { countingChannelOptionName, resolveCountingChannel } from "../../utils/countingChannel";
 import { legacyImportDefault } from "../../utils/import";
 
 export default async function autocompleteHandler(interaction: AutocompleteInteraction<"cached">, document: GuildDocument): Promise<void> {
@@ -13,19 +14,17 @@ export default async function autocompleteHandler(interaction: AutocompleteInter
 
   const autocompletes = command.autocompletes ?? {};
   const { name, value } = interaction.options.getFocused(true);
-  const autocomplete = autocompletes[name];
+  const autocomplete = name === countingChannelOptionName ? countingChannels : autocompletes[name];
   if (!autocomplete) return;
 
   return runAutocomplete(value, autocomplete, interaction, document).then(choices => interaction.respond(choices));
 }
 
 async function runAutocomplete(value: boolean | number | string, autocomplete: Autocomplete, interaction: AutocompleteInteraction<"cached">, document: GuildDocument): Promise<ApplicationCommandOptionChoiceData[]> {
-  const inCountingChannel = document.channels.has(interaction.channelId);
-  const selectedCountingChannelId = inCountingChannel ? interaction.channelId : selectedCountingChannels.get(interaction.user.id);
-  const selectedCountingChannel: [Snowflake, CountingChannelSchema] | undefined = selectedCountingChannelId && document.channels.has(selectedCountingChannelId) ? [selectedCountingChannelId, document.channels.get(selectedCountingChannelId)!] : document.getDefaultCountingChannel() ?? undefined; // eslint-disable-line no-undefined
+  const selectedCountingChannel = resolveCountingChannel(document, interaction.channelId, interaction.options.getString(countingChannelOptionName));
 
   if (autocomplete.requireSelectedCountingChannel) {
-    if (!selectedCountingChannel) return [{ name: "No counting channel selected. Use /select to select a counting channel.", value: "NO_COUNTING_CHANNEL_SELECTED" }];
+    if (!selectedCountingChannel) return [{ name: `Fill in the "${countingChannelOptionName}" option first.`, value: "NO_COUNTING_CHANNEL_SELECTED" }];
     return autocomplete.execute(value, interaction, document, selectedCountingChannel);
   }
 

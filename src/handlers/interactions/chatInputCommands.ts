@@ -1,9 +1,9 @@
 import { type ChatInputCommandInteraction, MessageFlags, type Snowflake } from "discord.js";
 import { inspect } from "util";
 import type { ChatInputCommand } from "../../commands/chatInput";
-import type { CountingChannelSchema, GuildDocument } from "../../database/models/Guild";
+import type { GuildDocument } from "../../database/models/Guild";
 import { docsUrl } from "../../constants/links";
-import selectedCountingChannels from "../../constants/selectedCountingChannel";
+import { countingChannelOptionName, resolveCountingChannel } from "../../utils/countingChannel";
 import { legacyImportDefault } from "../../utils/import";
 import commandsLogger from "../../utils/logger/commands";
 import { setSafeTimeout } from "../../utils/safe";
@@ -47,12 +47,12 @@ export default async function chatInputCommandHandler(interaction: ChatInputComm
       });
     }
 
-    const selectedCountingChannelId = countingChannel ? interaction.channelId : selectedCountingChannels.get(interaction.user.id);
-    const selectedCountingChannel: [Snowflake, CountingChannelSchema] | undefined = selectedCountingChannelId && document.channels.has(selectedCountingChannelId) ? [selectedCountingChannelId, document.channels.get(selectedCountingChannelId)!] : document.getDefaultCountingChannel() ?? undefined; // eslint-disable-line no-undefined
+    const requestedChannelId = command.requireSelectedCountingChannel ? interaction.options.getString(countingChannelOptionName) : null;
+    const selectedCountingChannel = resolveCountingChannel(document, interaction.channelId, requestedChannelId);
 
     if (command.requireSelectedCountingChannel && !selectedCountingChannel) {
       return void interaction.reply({
-        content: "💥 You need a counting channel selected to run this command. Type `/select` to select a counting channel and then run this command again.",
+        content: requestedChannelId ? "❌ This channel isn't a configured counting channel." : `💥 This server has several counting channels. Run this command again with the \`${countingChannelOptionName}\` option.`,
         flags: [MessageFlags.Ephemeral],
       });
     }
