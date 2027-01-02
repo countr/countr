@@ -193,7 +193,7 @@ importers:
         version: 3.0.0(supports-color@8.1.1)
       '@typegoose/typegoose':
         specifier: 13.6.0
-        version: 13.6.0(mongoose@9.13.7)
+        version: 13.6.0(mongoose@9.14.2)
       ajv:
         specifier: 8.20.0
         version: 8.20.0
@@ -222,8 +222,8 @@ importers:
         specifier: 8.4.8
         version: 8.4.8
       mongoose:
-        specifier: 9.13.7
-        version: 9.13.7
+        specifier: 9.14.2
+        version: 9.14.2
       morgan:
         specifier: 1.12.1
         version: 1.12.1(supports-color@8.1.1)
@@ -2562,8 +2562,8 @@ packages:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
     engines: {node: '>=20.19.0'}
 
-  mongodb@7.9.1:
-    resolution: {integrity: sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w==}
+  mongodb@7.10.1:
+    resolution: {integrity: sha512-U6YbQgk4cW3Rj0JfCK/aIqIYeJiQufvj4IsLPrNY4jNyBCbxkSkkiv+Jy5sEY6lx1iWSgKAbr2yS2EL1gTWOPg==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       '@aws-sdk/credential-providers': ^3.806.0
@@ -2589,8 +2589,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.13.7:
-    resolution: {integrity: sha512-KnXe/X2uRQb+fYOP5dSMmtoA8TJlv+NIgvHwSvx/qdp2jIypntnYDncfN7MCNml+9Qz/Cy4osYCUXhlg0xjpsw==}
+  mongoose@9.14.2:
+    resolution: {integrity: sha512-q6TpICaUPyHzcraZywj3ifnvcr5lSOiVP7AqviV7KOK0nVC/0EJhzUc2rz/PxHEjtAQ4o/hrHaSvlMGrbvat5Q==}
     engines: {node: '>=20.19.0'}
 
   morgan@1.12.1:
@@ -4108,11 +4108,11 @@ snapshots:
 
   '@tsconfig/strictest@2.0.9': {}
 
-  '@typegoose/typegoose@13.6.0(mongoose@9.13.7)':
+  '@typegoose/typegoose@13.6.0(mongoose@9.14.2)':
     dependencies:
       lodash: 4.18.1
       loglevel: 1.9.2
-      mongoose: 9.13.7
+      mongoose: 9.14.2
       reflect-metadata: 0.2.2
       semver: 7.8.6
       tslib: 2.9.1
@@ -6229,17 +6229,17 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb@7.9.1:
+  mongodb@7.10.1:
     dependencies:
       '@mongodb-js/saslprep': 1.6.7
       bson: 7.4.0
       mongodb-connection-string-url: 7.0.3
 
-  mongoose@9.13.7:
+  mongoose@9.14.2:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
-      mongodb: 7.9.1
+      mongodb: 7.10.1
       mpath: 0.9.0
       mquery: 6.0.1
       ms: 2.1.3
